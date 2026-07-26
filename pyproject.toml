@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ringr-agents"
+version = "0.1.0"
+description = "Conversational agents framework for Ringr.ai with structured actions"
+authors = [{name = "Mynor Hernandez", email = "mynozy11@gmail.com"}]
+requires-python = ">=3.9"
+dependencies = [
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",        # Framework de testing
+    "pytest-cov>=4.1",    # Coverage (% de código testeado)
+    "pytest-mock>=3.11",  # Mocks más limpios para pytest
+    "black>=23.0",        # Formateador de código automático
+    "ruff>=0.1",          # Linter (detecta errores/estilos)
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]              # Buscar tests en la carpeta tests/
+python_files = ["test_*.py"]       # Archivos que son tests
+python_classes = ["Test*"]         # Clases que son tests
+python_functions = ["test_*"]      # Funciones que son tests
+addopts = "-v --tb=short --strict-markers"  # Flags por defecto
+markers = [
+    "unit: unit tests",
+    "integration: integration tests",
+]
+
+[tool.black]
+line-length = 100
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
